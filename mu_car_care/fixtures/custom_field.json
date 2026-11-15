@@ -247,7 +247,8 @@
   "label": "Notes",
   "module": "Mu Car Care",
   "doctype": "Custom Field",
-  "name": "Sales Invoice-custom_warranty_notes"
+  "name": "Sales Invoice-custom_warranty_notes",
+  "hidden": 1
  },
  {
   "dt": "Sales Order",
@@ -497,7 +498,8 @@
   "label": "Notes",
   "module": "Mu Car Care",
   "doctype": "Custom Field",
-  "name": "Sales Order-custom_warranty_notes"
+  "name": "Sales Order-custom_warranty_notes",
+  "hidden": 1
  },
  {
   "dt": "Quotation",
@@ -747,7 +749,8 @@
   "label": "Notes",
   "module": "Mu Car Care",
   "doctype": "Custom Field",
-  "name": "Quotation-custom_warranty_notes"
+  "name": "Quotation-custom_warranty_notes",
+  "hidden": 1
  },
  {
   "dt": "Item",

@@ -64,7 +64,7 @@ def after_migrate():
 		frappe.db.sql(
 			"""
 			UPDATE `tabCustom Field`
-			SET insert_after = 'customer_name'
+			SET insert_after = 'customer_name', hidden = 1
 			WHERE fieldname = 'custom_warranty_notes'
 			AND dt IN ('Sales Invoice', 'Quotation', 'Sales Order')
 			"""
