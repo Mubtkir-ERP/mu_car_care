@@ -1,3 +1,21 @@
+<!-- MUBTKIR-UNIFIED-README-START -->
+## نظام مراكز العناية بالسيارات | Mubtkir Car Care & Protection
+
+تطبيق متخصص لإدارة مراكز التلميع، العازل الحراري، أفلام الحماية PPF، فحص المركبات، وجدولة الصيانة.
+* **الفئة المستهدفة:** مراكز العناية بالسيارات، ورش الحماية والتظليل، ومراكز الخدمة السريعة.
+
+Specialized ERPNext solution for car detailing, tinting, PPF protection, vehicle inspection, and service scheduling.
+* **Target Audience:** Car care centers, detailing/PPF studios, and automotive service workshops.
+
+### تواصل معنا | Contact & Sales — [مبتكر للأنظمة السحابية | Mubtkir ERP](https://mubtkir.com)
+
+* 🌐 **الموقع الرسمي | Website:** [Mubtkir ERP — حلول ERPNext السحابية](https://mubtkir.com)
+* 📧 **البريد الإلكتروني | Email:** [sales@mubtkir.com](mailto:sales@mubtkir.com)
+* 📱 **الجوال | Mobile:** [+966547706865](tel:+966547706865)
+* 💬 **واتساب | WhatsApp:** [+966126810486](https://wa.me/966126810486)
+
+<!-- MUBTKIR-UNIFIED-README-END -->
+
 # مُبتكِر للعناية بالسيارات والحماية (Mubtkir Car Care & Protection)
 
 **mu_car_care** هو تطبيق متكامل مبني لنظام **مُبتكِر ERP** (`Mubtkir ERP`) يخدم مراكز العناية بالسيارات، تركيب أفلام العازل الحراري، وحماية الطلاء (PPF)، والنانو سيراميك، والتلميع الساطع.
