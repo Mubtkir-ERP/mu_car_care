@@ -11,6 +11,17 @@ frappe.ui.form.on("Vehicle Reception", {
 				},
 			};
 		});
+
+		frm.set_query("vehicle", function () {
+			if (frm.doc.customer) {
+				return {
+					filters: {
+						customer: frm.doc.customer,
+					},
+				};
+			}
+			return {};
+		});
 	},
 
 	refresh: function (frm) {
@@ -139,9 +150,60 @@ frappe.ui.form.on("Vehicle Reception", {
 					frm.set_value("contact_mobile", r.mobile_no || "");
 				}
 			});
+
+			if (frm.doc.vehicle) {
+				frappe.db.get_value("Customer Vehicle", frm.doc.vehicle, "customer", function (v) {
+					if (v && v.customer !== frm.doc.customer) {
+						frm.set_value("vehicle", "");
+					}
+				});
+			}
 		} else {
 			frm.set_value("customer_name", "");
 			frm.set_value("contact_mobile", "");
+		}
+	},
+
+	vehicle: function (frm) {
+		if (frm.doc.vehicle) {
+			frappe.db.get_value(
+				"Customer Vehicle",
+				frm.doc.vehicle,
+				[
+					"customer",
+					"customer_name",
+					"contact_mobile",
+					"vehicle_make",
+					"vehicle_model",
+					"plate_number",
+					"vehicle_color",
+					"chassis_no",
+				],
+				function (r) {
+					if (r) {
+						if (!frm.doc.customer && r.customer) {
+							frm.set_value("customer", r.customer);
+						}
+						if (r.customer_name && !frm.doc.customer_name) {
+							frm.set_value("customer_name", r.customer_name);
+						}
+						if (r.contact_mobile && !frm.doc.contact_mobile) {
+							frm.set_value("contact_mobile", r.contact_mobile);
+						}
+						frm.set_value("vehicle_make", r.vehicle_make || "");
+						frm.set_value("vehicle_model", r.vehicle_model || "");
+						frm.set_value("plate_number", r.plate_number || "");
+						frm.set_value("vehicle_color", r.vehicle_color || "");
+						frm.set_value("chassis_no", r.chassis_no || "");
+					}
+				}
+			);
+		} else {
+			frm.set_value("vehicle_make", "");
+			frm.set_value("vehicle_model", "");
+			frm.set_value("plate_number", "");
+			frm.set_value("vehicle_color", "");
+			frm.set_value("chassis_no", "");
 		}
 	},
 });

@@ -18,13 +18,37 @@ class VehicleReception(Document):
 		self.naming_series = "REC-.YY.-.MM.-.#####"
 
 	def before_validate(self):
+		self.sync_vehicle_details()
 		self.cleanup_window_film_items()
 
 	def validate(self):
+		self.sync_vehicle_details()
 		self.cleanup_window_film_items()
 		self.validate_plate_number()
 		self.set_customer_details()
 		self.summarize_requested_services()
+
+	def sync_vehicle_details(self):
+		"""Fetch vehicle details from Customer Vehicle into fields for printing & invoice mapping."""
+		if self.vehicle and frappe.db.exists("Customer Vehicle", self.vehicle):
+			veh = frappe.db.get_value(
+				"Customer Vehicle",
+				self.vehicle,
+				["customer", "customer_name", "contact_mobile", "vehicle_make", "vehicle_model", "plate_number", "vehicle_color", "chassis_no"],
+				as_dict=True,
+			)
+			if veh:
+				if not self.customer:
+					self.customer = veh.customer
+				if not self.customer_name and veh.customer_name:
+					self.customer_name = veh.customer_name
+				if not self.contact_mobile and veh.contact_mobile:
+					self.contact_mobile = veh.contact_mobile
+				self.vehicle_make = veh.vehicle_make or self.vehicle_make or ""
+				self.vehicle_model = veh.vehicle_model or self.vehicle_model or ""
+				self.plate_number = veh.plate_number or self.plate_number or ""
+				self.vehicle_color = veh.vehicle_color or self.vehicle_color or ""
+				self.chassis_no = veh.chassis_no or self.chassis_no or ""
 
 	def cleanup_window_film_items(self):
 		"""Ensure no lingering empty rows in window_film_items when disabled or unselected."""

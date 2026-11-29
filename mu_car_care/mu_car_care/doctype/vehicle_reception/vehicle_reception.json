@@ -19,6 +19,7 @@
   "col_break_row2_2",
   "status",
   "sec_break_vehicle",
+  "vehicle",
   "vehicle_make",
   "col_break_row3_1",
   "vehicle_model",
@@ -256,26 +257,44 @@
    "fieldtype": "Section Break"
   },
   {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Vehicle",
+   "options": "Customer Vehicle",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
    "fieldname": "vehicle_make",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Vehicle Make",
-   "reqd": 0
+   "reqd": 0,
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "col_break_row3_1",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "vehicle_model",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Vehicle Model / Year",
-   "reqd": 0
+   "reqd": 0,
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "col_break_row3_2",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "plate_number",
@@ -283,27 +302,37 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Plate Number",
-   "reqd": 0
+   "reqd": 0,
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "col_break_row3_3",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "vehicle_color",
    "fieldtype": "Data",
    "label": "Vehicle Color",
-   "reqd": 0
+   "reqd": 0,
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "col_break_row3_4",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "chassis_no",
    "fieldtype": "Data",
    "label": "Chassis No (VIN)",
-   "reqd": 0
+   "reqd": 0,
+   "hidden": 1,
+   "read_only": 1
   },
   {
    "fieldname": "sec_break_inspection",
