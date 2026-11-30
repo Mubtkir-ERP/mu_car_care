@@ -30,15 +30,23 @@ frappe.ui.form.on("Customer Vehicle", {
 
 	customer: function (frm) {
 		if (frm.doc.customer) {
-			frappe.db.get_value("Customer", frm.doc.customer, ["customer_name", "mobile_no"], function (r) {
-				if (r) {
-					frm.set_value("customer_name", r.customer_name || "");
-					frm.set_value("contact_mobile", r.mobile_no || "");
+			frappe.db.get_value(
+				"Customer",
+				frm.doc.customer,
+				["customer_name", "mobile_no", "customer_group", "customer_type"],
+				function (r) {
+					if (r) {
+						frm.set_value("customer_name", r.customer_name || "");
+						frm.set_value("contact_mobile", r.mobile_no || "");
+						if (r.customer_group) {
+							frm.set_value("customer_group", r.customer_group);
+						}
+						if (r.customer_type) {
+							frm.set_value("customer_type", r.customer_type);
+						}
+					}
 				}
-			});
-		} else {
-			frm.set_value("customer_name", "");
-			frm.set_value("contact_mobile", "");
+			);
 		}
 	},
 });
