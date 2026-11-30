@@ -2,6 +2,7 @@
 # Copyright (c) 2026, Mubtkir and contributors
 # For license information, please see license.txt
 
+import re
 import frappe
 from frappe import _
 from frappe.model.document import Document
@@ -9,8 +10,27 @@ from frappe.model.document import Document
 
 class CustomerVehicle(Document):
 	def validate(self):
-		self.get_or_create_customer()
 		self.clean_fields()
+		self.get_or_create_customer()
+
+	def clean_fields(self):
+		if self.contact_mobile:
+			# Remove +, dashes, spaces, and leading 00
+			cleaned = re.sub(r"[\s\+\-\(\)]", "", str(self.contact_mobile))
+			if cleaned.startswith("00"):
+				cleaned = cleaned[2:]
+			self.contact_mobile = cleaned
+
+		if self.plate_number:
+			self.plate_number = self.plate_number.strip().upper()
+		if self.chassis_no:
+			self.chassis_no = self.chassis_no.strip().upper()
+		if self.vehicle_make:
+			self.vehicle_make = self.vehicle_make.strip()
+		if self.vehicle_model:
+			self.vehicle_model = self.vehicle_model.strip()
+		if self.customer_name:
+			self.customer_name = self.customer_name.strip()
 
 	def get_or_create_customer(self):
 		"""Link an existing customer or automatically create a new Customer record in ERPNext."""
@@ -72,19 +92,4 @@ class CustomerVehicle(Document):
 			self.customer = new_cust.name
 		except Exception as e:
 			frappe.log_error(title=_("Error creating customer from vehicle"), message=frappe.get_traceback())
-			# If customer creation failed, try to locate any valid customer or continue
 			pass
-
-	def clean_fields(self):
-		if self.plate_number:
-			self.plate_number = self.plate_number.strip().upper()
-		if self.chassis_no:
-			self.chassis_no = self.chassis_no.strip().upper()
-		if self.vehicle_make:
-			self.vehicle_make = self.vehicle_make.strip()
-		if self.vehicle_model:
-			self.vehicle_model = self.vehicle_model.strip()
-		if self.customer_name:
-			self.customer_name = self.customer_name.strip()
-		if self.contact_mobile:
-			self.contact_mobile = str(self.contact_mobile).strip()

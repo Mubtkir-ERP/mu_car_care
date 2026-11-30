@@ -49,4 +49,16 @@ frappe.ui.form.on("Customer Vehicle", {
 			);
 		}
 	},
+
+	contact_mobile: function (frm) {
+		if (frm.doc.contact_mobile) {
+			let cleaned = String(frm.doc.contact_mobile).replace(/[\s\+\-\(\)]/g, "");
+			if (cleaned.startsWith("00")) {
+				cleaned = cleaned.substring(2);
+			}
+			if (cleaned !== frm.doc.contact_mobile) {
+				frm.set_value("contact_mobile", cleaned);
+			}
+		}
+	},
 });
