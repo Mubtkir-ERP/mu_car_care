@@ -17,7 +17,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Window Location",
-   "options": "\nFront Window\nBack Window\nTriangle Window\nBehind Driver Window\nBehind Passenger Window\nSunroof\nPanorama Roof",
+   "options": "\nFront Window\nBack Window\nTriangle Window\nDriver Window\nPassenger Window\nBehind Driver Window\nBehind Passenger Window\nSunroof\nPanorama Roof",
    "reqd": 0
   },
   {

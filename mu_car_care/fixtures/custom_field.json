@@ -773,5 +773,17 @@
   "options": "Terms and Conditions",
   "doctype": "Custom Field",
   "name": "Item-custom_warranty_terms"
+ },
+ {
+  "dt": "Item",
+  "fieldname": "custom_maintenance_frequency",
+  "fieldtype": "Select",
+  "insert_after": "custom_warranty_terms",
+  "label": "Maintenance Frequency",
+  "module": "Mu Car Care",
+  "options": "\nMonthly\nQuarterly\nSemi-Annual\nAnnual",
+  "default": "Annual",
+  "doctype": "Custom Field",
+  "name": "Item-custom_maintenance_frequency"
  }
 ]

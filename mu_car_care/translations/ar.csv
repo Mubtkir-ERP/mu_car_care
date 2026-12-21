@@ -12,6 +12,8 @@ Back Window,الزجاج الخلفي
 Back Window Film Type,النوع
 Back Window Shade Degree,الدرجة
 Behind Driver Door,باب خلف السائق
+Driver Window,زجاج السائق
+Passenger Window,زجاج الراكب
 Behind Driver Window,زجاج خلف السائق
 Behind Driver Window Film Type,النوع
 Behind Driver Window Shade Degree,الدرجة
@@ -204,3 +206,6 @@ Customer Type,نوع العميل
 Individual,فرد
 Company,شركة
 Create Vehicle Reception,استلام السيارة
+
+New Customer,عميل جديد
+Maintenance Frequency,نوع / دورية الصيانة

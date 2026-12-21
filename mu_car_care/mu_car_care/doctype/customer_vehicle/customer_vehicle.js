@@ -28,6 +28,15 @@ frappe.ui.form.on("Customer Vehicle", {
 		}
 	},
 
+	is_new_customer: function (frm) {
+		if (frm.doc.is_new_customer) {
+			frm.set_value("customer", "");
+			frm.set_value("customer_name", "");
+			frm.set_value("contact_mobile", "");
+			frm.set_value("customer_type", "Individual");
+		}
+	},
+
 	customer: function (frm) {
 		if (frm.doc.customer) {
 			frappe.db.get_value(

@@ -70,17 +70,17 @@ frappe.ui.form.on("Vehicle Reception", {
 			if (frm.doc.status === "Received") {
 				frm.add_custom_button(__("Start Work"), function () {
 					frm.set_value("status", "In Progress");
-					frm.save();
+					frm.save("Update");
 				});
 			} else if (frm.doc.status === "In Progress") {
 				frm.add_custom_button(__("Mark Completed"), function () {
 					frm.set_value("status", "Work Completed");
-					frm.save();
+					frm.save("Update");
 				});
 			} else if (frm.doc.status === "Work Completed") {
 				frm.add_custom_button(__("Deliver Vehicle"), function () {
 					frm.set_value("status", "Delivered");
-					frm.save();
+					frm.save("Update");
 				});
 			}
 		}

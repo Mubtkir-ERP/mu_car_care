@@ -40,8 +40,8 @@ class CustomerVehicle(Document):
 		if not self.customer_name:
 			frappe.throw(_("Please enter Customer Name"))
 
-		# If customer is already linked, sync missing values
-		if self.customer and frappe.db.exists("Customer", self.customer):
+		# If customer is already linked (and not explicitly creating a new one), sync missing values
+		if not self.is_new_customer and self.customer and frappe.db.exists("Customer", self.customer):
 			cust = frappe.db.get_value(
 				"Customer",
 				self.customer,
@@ -66,6 +66,7 @@ class CustomerVehicle(Document):
 
 		if existing:
 			self.customer = existing
+			self.is_new_customer = 0
 			return
 
 		# 2. Create new customer in ERPNext
@@ -90,6 +91,7 @@ class CustomerVehicle(Document):
 			new_cust.flags.ignore_mandatory = True
 			new_cust.insert(ignore_permissions=True)
 			self.customer = new_cust.name
+			self.is_new_customer = 0
 		except Exception as e:
 			frappe.log_error(title=_("Error creating customer from vehicle"), message=frappe.get_traceback())
 			pass

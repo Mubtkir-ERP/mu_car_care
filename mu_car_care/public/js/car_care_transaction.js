@@ -534,3 +534,40 @@ mu_car_care.calculate_warranty_end_date = function (frm, cdt, cdn) {
 		}
 	}
 };
+
+
+mu_car_care.apply_transaction_ui_overrides = function (frm) {
+	if (frm.fields_dict.net_total) {
+		frm.set_df_property("net_total", "hidden", 1);
+		frm.toggle_display("net_total", false);
+	}
+	if (frm.doctype === "Sales Invoice" && frm.fields_dict.due_date) {
+		frm.set_df_property("due_date", "hidden", 0);
+		if (typeof frm.unhide_field === "function") {
+			frm.unhide_field("due_date");
+		}
+	}
+};
+
+["Sales Invoice", "Sales Order", "Quotation"].forEach(function (dt) {
+	frappe.ui.form.on(dt, {
+		onload_post_render: function (frm) {
+			mu_car_care.apply_transaction_ui_overrides(frm);
+		},
+		refresh: function (frm) {
+			mu_car_care.apply_transaction_ui_overrides(frm);
+		},
+		currency: function (frm) {
+			mu_car_care.apply_transaction_ui_overrides(frm);
+		},
+		company: function (frm) {
+			mu_car_care.apply_transaction_ui_overrides(frm);
+		},
+		is_pos: function (frm) {
+			mu_car_care.apply_transaction_ui_overrides(frm);
+		},
+		customer: function (frm) {
+			mu_car_care.apply_transaction_ui_overrides(frm);
+		},
+	});
+});

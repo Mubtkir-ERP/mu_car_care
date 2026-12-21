@@ -70,6 +70,7 @@ def get_item_warranty_details(item_code=None):
 	data = {
 		"warranty_period": 1,
 		"terms": None,
+		"maintenance_frequency": "Annual",
 	}
 
 	try:
@@ -80,6 +81,8 @@ def get_item_warranty_details(item_code=None):
 			fields.append("custom_warranty_period")
 		if "custom_warranty_terms" in item_cols:
 			fields.append("custom_warranty_terms")
+		if "custom_maintenance_frequency" in item_cols:
+			fields.append("custom_maintenance_frequency")
 
 		if fields and frappe.db.exists("Item", item_code):
 			res = frappe.db.get_value("Item", item_code, fields, as_dict=True)
@@ -88,6 +91,8 @@ def get_item_warranty_details(item_code=None):
 					data["warranty_period"] = cint(res.get("custom_warranty_period"))
 				if res.get("custom_warranty_terms"):
 					data["terms"] = res.get("custom_warranty_terms")
+				if res.get("custom_maintenance_frequency"):
+					data["maintenance_frequency"] = res.get("custom_maintenance_frequency")
 	except Exception:
 		pass
 
@@ -452,8 +457,64 @@ def _populate_transaction_items(source, target):
 		item_row.uom = stock_uom
 		item_row.stock_uom = stock_uom
 		item_row.conversion_factor = 1.0
-		item_row.rate = 0.0
-		item_row.amount = 0.0
+
+
+def _populate_warranty_and_maintenance(source, target):
+	"""Auto-populate warranty details and maintenance schedule from Item settings."""
+	start_date = getdate(target.get("posting_date") or source.get("posting_date") or nowdate())
+	max_years = 0
+	chosen_freq = None
+
+	if target.meta.has_field("custom_warranty_details"):
+		target.set("custom_warranty_details", [])
+
+	for row in target.get("items") or []:
+		details = get_item_warranty_details(row.item_code)
+		years = cint(details.get("warranty_period") or 1)
+		freq = details.get("maintenance_frequency") or "Annual"
+		if years > max_years:
+			max_years = years
+		if not chosen_freq and freq:
+			chosen_freq = freq
+
+		if target.meta.has_field("custom_warranty_details"):
+			w_row = target.append("custom_warranty_details", {})
+			w_row.service_type = row.item_code
+			w_row.warranty_period = years
+			w_row.start_date = start_date
+			w_row.end_date = add_months(start_date, years * 12)
+			if details.get("terms"):
+				w_row.terms = details.get("terms")
+
+	if max_years <= 0:
+		max_years = 1
+	if not chosen_freq:
+		chosen_freq = "Annual"
+
+	if target.meta.has_field("custom_maintenance_duration_years"):
+		target.custom_maintenance_duration_years = max_years
+	if target.meta.has_field("custom_distribution_method"):
+		target.custom_distribution_method = chosen_freq
+	if target.meta.has_field("custom_maintenance_schedule"):
+		target.set("custom_maintenance_schedule", [])
+		visits = calculate_maintenance_schedule(
+			start_date=start_date,
+			duration_years=max_years,
+			distribution_method=chosen_freq,
+		)
+		for v in visits:
+			target.append("custom_maintenance_schedule", v)
+
+
+def _apply_item_standard_rates(target):
+	"""Fallback to Item.standard_rate when no Price List rate was resolved."""
+	for row in target.get("items") or []:
+		if not flt(row.rate):
+			std_rate = flt(frappe.db.get_value("Item", row.item_code, "standard_rate"))
+			if std_rate:
+				row.price_list_rate = std_rate
+				row.rate = std_rate
+				row.amount = flt(row.qty) * std_rate
 
 
 @frappe.whitelist()
@@ -463,10 +524,19 @@ def make_sales_invoice_from_reception(source_name, target_doc=None):
 		target.custom_has_maintenance_schedule = 1
 		target.custom_maintenance_start_date = source.posting_date
 		_populate_transaction_items(source, target)
+		_populate_warranty_and_maintenance(source, target)
+
+		# Enable POS payment table automatically if a POS Profile exists
+		pos_profile = frappe.db.get_value("POS Profile", {"disabled": 0}, "name")
+		if pos_profile:
+			target.is_pos = 1
+			target.pos_profile = pos_profile
+
 		try:
 			target.run_method("set_missing_values")
 		except Exception:
 			pass
+		_apply_item_standard_rates(target)
 		try:
 			target.run_method("calculate_taxes_and_totals")
 		except Exception:

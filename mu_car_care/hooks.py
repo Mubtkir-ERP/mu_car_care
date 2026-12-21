@@ -24,8 +24,19 @@ fixtures = [
 		"filters": [["module", "=", "Mu Car Care"]],
 	},
 	{
+		"dt": "Property Setter",
+		"filters": [["doc_type", "in", [
+			"Sales Invoice",
+			"Quotation",
+			"Sales Order",
+			"Vehicle Film Item",
+			"Customer Vehicle",
+		]]],
+	},
+	{
 		"dt": "Print Format",
 		"filters": [["name", "in", [
+			"بطاقة سيارة العميل",
 			"فاتورة مبيعات ضريبية",
 			"فاتورة مبيعات بدون ضريبة",
 			"عرض سعر",
