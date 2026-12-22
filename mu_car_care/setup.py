@@ -202,10 +202,21 @@ def sync_print_formats():
             pf.disabled = 0
             pf.default_print_language = "ar"
             pf.font_size = 13
-            pf.margin_top = 0.0
-            pf.margin_bottom = 0.0
-            pf.margin_left = 0.0
-            pf.margin_right = 0.0
+            if slug in ('car_care_tax_invoice', 'car_care_tax_invoice_without_maintenance'):
+                pf.margin_top = 2.0
+                pf.margin_bottom = 2.0
+                pf.margin_left = 4.0
+                pf.margin_right = 4.0
+            elif slug == 'vehicle_reception_print':
+                pf.margin_top = 5.0
+                pf.margin_bottom = 5.0
+                pf.margin_left = 5.0
+                pf.margin_right = 5.0
+            else:
+                pf.margin_top = 0.0
+                pf.margin_bottom = 0.0
+                pf.margin_left = 0.0
+                pf.margin_right = 0.0
             pf.save(ignore_permissions=True)
         except Exception:
             frappe.log_error(frappe.get_traceback(), "Mu Car Care Print Format Sync: " + pf_name)

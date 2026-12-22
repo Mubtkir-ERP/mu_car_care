@@ -110,7 +110,7 @@
 }
 * { box-sizing: border-box; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
 html, body { margin:0 !important; padding:0 !important; direction:rtl; color:#000 !important; background:#fff; font-family:Tahoma,'Arial','Cairo',sans-serif; font-size:14px; line-height:1.5; }
-.print-format { margin:0 !important; padding:0 !important; width:100%; font-size:14px; color:#000; }
+.print-format { margin:0 !important; padding:0 !important; width:100%; font-size:12px; line-height:1.32; color:#000; }
 img { max-width:100%; }
 tr, td, th { page-break-inside:avoid; break-inside:avoid; }
 
@@ -135,11 +135,11 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
 .header-car-space { width:30%; border:0; }
 
 /* ==== الجزء العلوي للفاتورة: الشركة (يمين) والفاتورة (وسط) وQR (يسار) ==== */
-.top-info-table { width:100%; border-collapse:separate; border-spacing:2mm 0; table-layout:fixed; direction:rtl; margin:0 0 2mm; }
+.top-info-table { width:100%; border-collapse:separate; border-spacing:2mm 0; table-layout:fixed; direction:rtl; margin:0 0 1mm; }
 .top-info-table > tbody > tr > td { vertical-align:top; border:0; padding:0; }
 .company-info-cell { width:43%; }
 .invoice-info-cell { width:36%; }
-.qr-info-cell { width:21%; text-align:center; }
+.qr-info-cell { width:21%; text-align:right; padding-left:4mm !important; }
 .company-block { background:none; border:0; padding:2mm 2mm 0; color:#000; }
 .company-name { font-size:16px; font-weight:900; margin:0 0 2.5mm; color:#000; overflow-wrap:anywhere; }
 .data-line { width:100%; border-collapse:collapse; table-layout:fixed; direction:rtl; }
@@ -155,10 +155,10 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
 /* يُحسب عدد الصفحات من صفحات الزيارات الفعلية في Jinja بدل CSS الذي كان يظهر 0 */
 .invoice-block .data-line tr:first-child .field-value { font-size:12px !important; }
 .qr-holder { padding:0; margin:0 auto; border:0; background:none; width:100%; text-align:center; }
-.qr-img { width:34mm; height:34mm; display:block; object-fit:contain; border:0; margin:1mm auto 0; }
+.qr-img { width:23mm !important; height:23mm !important; max-width:23mm !important; display:block; object-fit:contain; border:0; margin:1mm 0 0 auto; }
 
 /* ==== بيانات العميل والمركبة: عرض أكبر للعميل، ارتفاع متساوٍ ==== */
-.customer-vehicle-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:2mm 0; margin:0 0 2mm; }
+.customer-vehicle-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:2mm 0; margin:0 0 1mm; }
 .customer-cell { width:62%; padding:0; vertical-align:top; }
 .vehicle-cell { width:38%; padding:0; vertical-align:top; }
 .info-panel { border:1px solid #cbd5df; border-radius:2mm; overflow:hidden; height:auto; min-height:0; }
@@ -169,11 +169,11 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
 .info-panel .data-line td { font-size:14px; padding:.12mm 0; line-height:1.3; }
 
 /* ==== جداول الخدمات والضمان والصيانة ==== */
-.section { margin:0 0 2mm; border:1px solid #cbd5df; border-radius:2mm; overflow:hidden; }
+.section { margin:0 0 1mm; border:1px solid #cbd5df; border-radius:2mm; overflow:hidden; }
 .section-title { font-size:18px; font-weight:900; background:#24394e; padding:1.3mm 3mm; color:#fff !important; text-align:right; }
 .standard-table { border-collapse:collapse; table-layout:fixed; width:100%; direction:rtl; }
 .standard-table th { background:#24394e; color:#fff !important; text-align:center; font-size:14px; font-weight:900; padding:1.7mm 1mm; border:1px solid #b7c3d0; }
-.standard-table td { background:#fff; color:#000 !important; font-size:14px; text-align:right; padding:1.2mm 1.6mm; line-height:1.35; vertical-align:middle; border:1px solid #ced9e3; overflow-wrap:anywhere; }
+.standard-table td { background:#fff; color:#000 !important; font-size:12.5px; text-align:right; padding:0.8mm 1.4mm; line-height:1.28; vertical-align:middle; border:1px solid #ced9e3; overflow-wrap:anywhere; }
 .standard-table tbody tr:nth-child(even) td { background:#f6f8fb; }
 .standard-table td.number, .standard-table td.date, .standard-table td.money { text-align:center; }
 .standard-table td.money { white-space:nowrap; }
@@ -185,7 +185,7 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
 .service-table col.col-total { width:11%; }
 
 /* ==== الشروط والأحكام يمين، وملخص الحساب يسار، بلا تداخل ==== */
-.bottom-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:2mm 0; margin-top:3mm; }
+.bottom-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:2mm 0; margin-top:1mm; }
 .terms-cell { width:51%; vertical-align:top; padding:0; }
 .totals-cell { width:49%; vertical-align:top; padding:0; }
 .terms-inner { padding:3mm; min-height:18mm; font-size:14px; line-height:1.6; color:#000; }
@@ -321,7 +321,7 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
 .print-format .data-line .field-value { line-height:1.25 !important; }
 .print-format .top-info-table,
 .print-format .customer-vehicle-table { border-spacing:2mm 0; margin-bottom:2mm; }
-.print-format .bottom-table { border-spacing:2mm 0; margin-top:3mm; }
+.print-format .bottom-table { border-spacing:2mm 0; margin-top:1mm; }
 .print-format .section { margin-bottom:2mm; }
 /* Each existing Jinja page owns its footer; no fixed viewport coordinates.
    A4 content height = 297 - 6 - 6 = 285mm.
@@ -354,16 +354,20 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
 .print-format .header-table > tbody > tr { height:36mm; }
 .print-format .page-first,
 .print-format .following-content {
-    min-height:296.5mm;
-    padding:0 0 24mm !important;
+    min-height:0;
+    padding:0 !important;
 }
 .print-format .footer-fixed {
-    bottom:0 !important;
+    position:relative !important;
+    bottom:auto !important;
+    left:auto !important;
+    right:auto !important;
+    margin-top:1mm !important;
     height:auto !important;
     line-height:0;
 }
 .print-format .footer-fixed img {
-    width:100% !important;
+    width:100% !important; max-height:10mm !important;
     height:auto !important;
     max-width:none;
     object-fit:initial !important;
@@ -458,11 +462,11 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
 
 
 @page { size:A4 portrait; margin:0; }
-.print-format { width:210mm !important; max-width:210mm !important; }
+.print-format { width:100% !important; max-width:100% !important; }
 .print-format .pdf-sheet {
-    width:100% !important; height:296.5mm !important;
-    min-height:0 !important; max-height:296.5mm !important;
-    margin:0 !important; padding:0 0 24mm !important;
+    width:100% !important; height:auto !important;
+    min-height:0 !important; max-height:none !important;
+    margin:0 !important; padding:0 !important;
     position:relative !important;
     page-break-before:auto !important; break-before:auto !important;
     page-break-after:always !important; break-after:page !important;
@@ -528,7 +532,6 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
 <div class="page-first">
 {% if banks.left %}<div class="vertical-bank left-bank">حسابنا في {{ banks.left.bank }}{% if banks.left.iban %} : <span dir="ltr">{{ banks.left.iban }}</span>{% endif %}</div>{% endif %}
 {% if banks.right %}<div class="vertical-bank right-bank">حسابنا في {{ banks.right.bank }}{% if banks.right.iban %} : <span dir="ltr">{{ banks.right.iban }}</span>{% endif %}</div>{% endif %}
-    {{ make_footer() }}
     {{ make_header(invoice_title, 'خدمات تركيب العازل الحراري وحماية السيارات') }}
 
     <table class="top-info-table"><tr>
@@ -626,6 +629,7 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
     </tr></table>
 </div>
 
+    {{ make_footer() }}
 </div>
 
 <script>
@@ -647,7 +651,7 @@ tr, td, th { page-break-inside:avoid; break-inside:avoid; }
   function create(){
    sheet=document.createElement('div');sheet.className='pdf-sheet page-first';
    sheet.append(header.cloneNode(true));
-   furniture.forEach(e=>sheet.append(e.cloneNode(true)));
+   furniture.filter(e=>!e.matches(".footer-fixed")).forEach(e=>sheet.append(e.cloneNode(true)));
    root.append(sheet);sheets.push(sheet);return sheet;
   }
   function fits(e){

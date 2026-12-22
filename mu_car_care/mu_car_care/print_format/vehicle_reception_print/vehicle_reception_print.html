@@ -23,7 +23,7 @@
 {% set disabled_lh = (no_letterhead|string)|lower in ['1', 'true', 'yes'] %}
 {% set show_lh = letter_head and not disabled_lh %}
 {% set responsible_user = doc.get('owner') or '' %}
-{% set responsible_name = (frappe.db.get_value('User', responsible_user, 'full_name') if responsible_user else '') or responsible_user %}
+{% set responsible_name = doc.get('in_charge_name') or (frappe.db.get_value('User', responsible_user, 'full_name') if responsible_user else '') or responsible_user %}
 
 {% set states = {
     'Draft':'مسودة',
@@ -45,7 +45,7 @@
 {% set locations = {
     'Front Window':'الزجاج الأمامي',
     'Back Window':'الزجاج الخلفي',
-    'Triangle Window':'زجاج المثلث',
+    'Triangle Window':'زجاج المثلث', 'Driver Window':'زجاج السائق', 'Passenger Window':'زجاج الراكب',
     'Behind Driver Window':'خلف السائق',
     'Behind Passenger Window':'خلف الراكب',
     'Sunroof':'فتحة السقف',
@@ -98,11 +98,11 @@
 
 <style>
 @page { size:A4 portrait; margin:0 !important; }
-.print-format { width:210mm !important; max-width:210mm !important; margin:0 auto !important; padding:0 !important; box-shadow:none !important; }
+.print-format { width:100% !important; max-width:100% !important; margin:0 auto !important; padding:0 !important; box-shadow:none !important; }
 .mcr-print, .mcr-print * { box-sizing:border-box; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
-.mcr-print { direction:rtl; text-align:right; color:#18263b; font-family:Tahoma,Arial,sans-serif; font-size:13px; line-height:1.4; width:210mm; max-width:100%; margin:0 auto; padding:0; background:#fff; }
+.mcr-print { direction:rtl; text-align:right; color:#18263b; font-family:Tahoma,Arial,sans-serif; font-size:13px; line-height:1.4; width:100%; max-width:100%; margin:0 auto; padding:0; background:#fff; }
 .mcr-print .mcr-source { width:100%; padding:10mm; }
-.mcr-print .mcr-page { position:relative; width:210mm; height:296mm; padding:10mm 10mm 32mm; margin:0 auto; background:#fff; page-break-after:always; break-after:page; }
+.mcr-print .mcr-page { position:relative; width:100%; height:auto; min-height:0; padding:10mm 10mm 32mm; margin:0 auto; background:#fff; page-break-after:always; break-after:page; }
 .mcr-print .mcr-page:last-child { page-break-after:auto; break-after:auto; }
 .mcr-print .mcr-page-header, .mcr-print .system-header { width:100%; margin:0 0 1mm; }
 .mcr-print .system-header img { max-width:100% !important; }
@@ -164,12 +164,12 @@
 .mcr-print .field-padding { padding:0 2mm 1mm; }
 @media screen {
  .print-format { width:100% !important; max-width:210mm !important; }
- .mcr-print { width:100%; max-width:210mm; overflow-x:auto; }
+ .mcr-print { width:100%; max-width:100%; overflow-x:auto; }
  .mcr-print .mcr-page { margin-bottom:4mm; }
 }
 @media print {
  html, body { width:210mm !important; margin:0 !important; padding:0 !important; }
- .print-format, .mcr-print { width:210mm !important; max-width:210mm !important; margin:0 !important; padding:0 !important; overflow:visible !important; }
+ .print-format, .mcr-print { width:100% !important; max-width:100% !important; margin:0 !important; padding:0 !important; overflow:visible !important; }
  .mcr-print .mcr-page { margin:0 !important; }
  .mcr-print .ribbon, .mcr-print .ribbon *, .mcr-print .mcr-section-title.dark, .mcr-print .mcr-section-title.dark * { color:#fff !important; -webkit-text-fill-color:#fff !important; }
 }
