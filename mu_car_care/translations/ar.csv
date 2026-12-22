@@ -211,3 +211,19 @@ New Customer,عميل جديد
 Maintenance Frequency,نوع / دورية الصيانة
 Add New Customer,لإضافة عميل جديد
 Vehicle,السيارة
+Vehicle Waiting Screen,شاشة انتظار العملاء
+Vehicle Reception Summary,تقرير متابعة الطلبات والإحصائيات
+Vehicle Type,نوع السيارة
+Order Status,حالة الطلب
+Order No,رقم الطلب
+Order Date,تاريخ الطلب
+Selected Services,الخدمات المختارة
+Responsible Employee,الموظف المسؤول
+Billing Status,حالة الفوترة
+Billed,مفوتر
+Unbilled,غير مفوتر
+Total Orders,إجمالي الطلبات
+Auto Refresh (30s),تحديث تلقائي (30 ثانية)
+TV Display Mode,وضع الشاشة الكبيرة
+From Date,من تاريخ
+To Date,إلى تاريخ

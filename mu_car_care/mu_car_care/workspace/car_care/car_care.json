@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"حماية وعناية السيارات\", \"level\": 2, \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"استلام السيارة\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"سيارة العميل\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"العملاء\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"فاتورة مبيعات\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"عرض سعر\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"طلب مبيعات\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"card\", \"data\": {\"card_name\": \"عمليات حماية السيارات\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"المبيعات والفوترة\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"الإعدادات والأصناف\", \"col\": 4}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"حماية وعناية السيارات\", \"level\": 2, \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"استلام السيارة\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"سيارة العميل\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"العملاء\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"فاتورة مبيعات\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"عرض سعر\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"طلب مبيعات\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"card\", \"data\": {\"card_name\": \"عمليات حماية السيارات\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"المبيعات والفوترة\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"التقارير\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"الإعدادات والأصناف\", \"col\": 3}}]",
  "creation": "2026-11-29 17:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -119,6 +119,36 @@
    "link_count": 0,
    "link_to": "Terms and Conditions",
    "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "التقارير",
+   "link_count": 0,
+   "link_to": "",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "شاشة انتظار العملاء",
+   "link_count": 0,
+   "link_to": "Vehicle Waiting Screen",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "تقرير متابعة الطلبات والإحصائيات",
+   "link_count": 0,
+   "link_to": "Vehicle Reception Summary",
+   "link_type": "Report",
    "onboard": 0,
    "type": "Link"
   }
