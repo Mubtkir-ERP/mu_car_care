@@ -29,26 +29,98 @@ frappe.query_reports["Vehicle Waiting Screen"] = {
 	],
 
 	onload: function (report) {
-		report.page.add_inner_button(__("TV Display Mode"), function () {
-			$("body").toggleClass("mu-tv-mode");
-			if ($("body").hasClass("mu-tv-mode")) {
-				if (!document.getElementById("mu-tv-style")) {
-					$("head").append(`
-						<style id="mu-tv-style">
-							body.mu-tv-mode .layout-side-section,
-							body.mu-tv-mode .page-form,
-							body.mu-tv-mode .navbar { display: none !important; }
-							body.mu-tv-mode .layout-main-section { width: 100% !important; max-width: 100% !important; }
-							body.mu-tv-mode .dt-cell__content { font-size: 20px !important; font-weight: 700 !important; padding: 12px 14px !important; }
-							body.mu-tv-mode .dt-row { height: 58px !important; }
-						</style>
-					`);
-				}
-				if (document.documentElement.requestFullscreen) {
-					document.documentElement.requestFullscreen().catch(() => {});
-				}
-			} else if (document.fullscreenElement && document.exitFullscreen) {
+		const status_styles = {
+			"Received": { bg: "#dbeafe", color: "#1d4ed8", border: "#93c5fd" },
+			"In Progress": { bg: "#fef3c7", color: "#b45309", border: "#fcd34d" },
+			"Work Completed": { bg: "#dcfce7", color: "#15803d", border: "#86efac" },
+			"Delivered": { bg: "#f1f5f9", color: "#334155", border: "#cbd5e1" },
+			"Draft": { bg: "#f3f4f6", color: "#4b5563", border: "#d1d5db" },
+			"Cancelled": { bg: "#fee2e2", color: "#b91c1c", border: "#fca5a5" },
+		};
+
+		function render_tv_overlay() {
+			const overlay = document.getElementById("mu-tv-overlay");
+			if (!overlay) return;
+			const rows = report.data || [];
+			const now_str = frappe.datetime.now_time().slice(0, 5);
+
+			const rows_html = rows.length
+				? rows
+						.map((r) => {
+							const st = status_styles[r.status] || {
+								bg: "#f3f4f6",
+								color: "#374151",
+								border: "#d1d5db",
+							};
+							return `
+								<tr>
+									<td style="padding:18px 24px;font-size:26px;font-weight:700;color:#0f172a;">${frappe.utils.escape_html(r.customer_name || "-")}</td>
+									<td style="padding:18px 24px;font-size:24px;font-weight:600;color:#334155;">${frappe.utils.escape_html(r.vehicle_display || "-")}</td>
+									<td style="padding:18px 24px;text-align:center;">
+										<span style="display:inline-block;padding:8px 26px;border-radius:999px;font-size:22px;font-weight:800;background:${st.bg};color:${st.color};border:2px solid ${st.border};">
+											${frappe.utils.escape_html(__(r.status || ""))}
+										</span>
+									</td>
+								</tr>
+							`;
+						})
+						.join("")
+				: `<tr><td colspan="3" style="padding:48px;text-align:center;font-size:24px;color:#64748b;">لا توجد سيارات في الانتظار حالياً</td></tr>`;
+
+			overlay.innerHTML = `
+				<div style="max-width:1400px;margin:0 auto;padding:28px 36px;">
+					<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:18px;border-bottom:2px solid #e2e8f0;">
+						<div>
+							<h1 style="margin:0;font-size:34px;font-weight:900;color:#1e3a8a;">شاشة متابعة حالة السيارات</h1>
+							<div style="font-size:16px;color:#64748b;margin-top:4px;">تحديث تلقائي كل 30 ثانية • آخر تحديث: <span dir="ltr">${now_str}</span></div>
+						</div>
+						<button type="button" id="mu-tv-exit-btn" style="padding:10px 22px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:16px;font-weight:700;cursor:pointer;">
+							✕ إغلاق وضع الشاشة الكبيرة
+						</button>
+					</div>
+					<div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,0.08);border:1px solid #e2e8f0;">
+						<table style="width:100%;border-collapse:collapse;direction:rtl;">
+							<thead>
+								<tr style="background:#1e3a8a;color:#fff;">
+									<th style="padding:18px 24px;text-align:right;font-size:22px;font-weight:800;width:38%;">اسم العميل</th>
+									<th style="padding:18px 24px;text-align:right;font-size:22px;font-weight:800;width:34%;">نوع السيارة</th>
+									<th style="padding:18px 24px;text-align:center;font-size:22px;font-weight:800;width:28%;">حالة الطلب</th>
+								</tr>
+							</thead>
+							<tbody>${rows_html}</tbody>
+						</table>
+					</div>
+				</div>
+			`;
+
+			const exitBtn = document.getElementById("mu-tv-exit-btn");
+			if (exitBtn) {
+				exitBtn.onclick = close_tv_overlay;
+			}
+		}
+
+		function close_tv_overlay() {
+			const overlay = document.getElementById("mu-tv-overlay");
+			if (overlay) overlay.remove();
+			if (document.fullscreenElement && document.exitFullscreen) {
 				document.exitFullscreen().catch(() => {});
+			}
+		}
+
+		report.page.add_inner_button(__("TV Display Mode"), function () {
+			if (document.getElementById("mu-tv-overlay")) {
+				close_tv_overlay();
+				return;
+			}
+			const overlay = document.createElement("div");
+			overlay.id = "mu-tv-overlay";
+			overlay.setAttribute("dir", "rtl");
+			overlay.style.cssText =
+				"position:fixed;inset:0;z-index:99999;background:#f8fafc;overflow-y:auto;font-family:Cairo,Tajawal,Tahoma,Arial,sans-serif;";
+			document.body.appendChild(overlay);
+			render_tv_overlay();
+			if (document.documentElement.requestFullscreen) {
+				document.documentElement.requestFullscreen().catch(() => {});
 			}
 		});
 
@@ -58,7 +130,11 @@ frappe.query_reports["Vehicle Waiting Screen"] = {
 		report._mu_refresh_timer = setInterval(function () {
 			const auto_refresh = report.get_filter_value("auto_refresh");
 			if (auto_refresh && frappe.get_route()[1] === "Vehicle Waiting Screen") {
-				report.refresh();
+				report.refresh().then(() => {
+					if (document.getElementById("mu-tv-overlay")) {
+						render_tv_overlay();
+					}
+				});
 			}
 		}, 30000);
 	},
@@ -76,7 +152,7 @@ frappe.query_reports["Vehicle Waiting Screen"] = {
 			};
 			const st = style_map[data.status] || { bg: "#f3f4f6", color: "#374151", border: "#d1d5db" };
 			const label = __(data.status);
-			return `<span style="display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;background:${st.bg};color:${st.color};border:1px solid ${st.border};">${frappe.utils.escape_html(label)}</span>`;
+			return `<span style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.4;background:${st.bg};color:${st.color};border:1px solid ${st.border};">${frappe.utils.escape_html(label)}</span>`;
 		}
 		return value;
 	},
