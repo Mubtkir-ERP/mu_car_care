@@ -8,11 +8,11 @@
   "naming_series",
   "registration_date",
   "sec_customer",
-  "is_new_customer",
   "customer",
-  "col_break_c1",
-  "customer_name",
+  "is_new_customer",
   "sec_customer_details",
+  "customer_name",
+  "col_break_c1",
   "contact_mobile",
   "col_break_c2",
   "customer_group",
@@ -53,13 +53,8 @@
    "label": "Customer Details"
   },
   {
-   "default": "0",
-   "fieldname": "is_new_customer",
-   "fieldtype": "Check",
-   "label": "New Customer"
-  },
-  {
    "depends_on": "eval:!doc.is_new_customer",
+   "description": "اختر عميلاً مسجلاً مسبقاً، أو فعّل خيار إضافة عميل جديد بالأسفل.",
    "fieldname": "customer",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -69,10 +64,17 @@
    "search_index": 1
   },
   {
-   "fieldname": "col_break_c1",
-   "fieldtype": "Column Break"
+   "default": "0",
+   "fieldname": "is_new_customer",
+   "fieldtype": "Check",
+   "label": "Add New Customer"
   },
   {
+   "fieldname": "sec_customer_details",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "أدخل الاسم الكامل للعميل الجديد كما سيظهر في الفاتورة.",
    "fieldname": "customer_name",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -81,8 +83,8 @@
    "reqd": 1
   },
   {
-   "fieldname": "sec_customer_details",
-   "fieldtype": "Section Break"
+   "fieldname": "col_break_c1",
+   "fieldtype": "Column Break"
   },
   {
    "description": "يجب إدخال رقم الجوال مع مفتاح الدولة بدون علامة + (مثال: 966512345678)",

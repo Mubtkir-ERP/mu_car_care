@@ -21,7 +21,7 @@ Behind Passenger Door,باب خلف الراكب
 Behind Passenger Window,زجاج خلف الراكب
 Behind Passenger Window Film Type,النوع
 Behind Passenger Window Shade Degree,الدرجة
-Cancelled,ملغاة
+Cancelled,ملغية
 Car Body,كامل البودي
 Car Care Services,خدمات العناية بالسيارات
 Car Care Tax Invoice,فاتورة مبيعات ضريبية وجدول الصيانة
@@ -74,7 +74,7 @@ Headlights,الأنوار
 Headlights / Lights,الشمعات / الأنوار
 Headlights Polishing,الشمعات
 Hood,الكبوت
-In Progress,قيد التنفيذ
+In Progress,جاري العمل
 In-Charge Officer,الموظف المسؤول
 Inside Polishing,تلميع داخلي
 Inspection & Service Notes,ملاحظات الفحص والخدمة
@@ -127,7 +127,7 @@ Quarterly,ربع سنوي
 Quotation with Maintenance,عرض سعر مع الصيانة
 Rear Bumper,الصدام الخلفي
 Rear Tail Lights,شمعات خلفية
-Received,تم الاستلام
+Received,مستلمة
 Record Maintenance Visit,زيارة صيانة
 Related Documents,قسم المستندات المرتبطة
 Requested Services & Documents,الخدمات المطلوبة والمستندات
@@ -209,3 +209,5 @@ Create Vehicle Reception,استلام السيارة
 
 New Customer,عميل جديد
 Maintenance Frequency,نوع / دورية الصيانة
+Add New Customer,لإضافة عميل جديد
+Vehicle,السيارة

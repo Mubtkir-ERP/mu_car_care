@@ -7,19 +7,19 @@
  "is_submittable": 1,
  "field_order": [
   "naming_series",
-  "col_break_row1_1",
   "customer",
   "customer_name",
-  "col_break_row1_2",
+  "col_break_row1_1",
   "contact_mobile",
+  "col_break_row1_2",
+  "vehicle",
+  "col_break_row1_3",
+  "status",
   "sec_break_row2",
   "posting_date",
   "col_break_row2_1",
   "posting_time",
-  "col_break_row2_2",
-  "status",
   "sec_break_vehicle",
-  "vehicle",
   "vehicle_make",
   "col_break_row3_1",
   "vehicle_model",
@@ -84,14 +84,15 @@
   "polish_inside",
   "polish_outside",
   "polish_wax_layer",
-  "polish_seats",
   "col_break_polish_sub_1",
+  "polish_seats",
   "polish_headlights",
   "polish_rims",
+  "col_break_polish_sub_2",
   "polish_scratch_removal",
   "polish_wax_coat",
   "polish_nano_ceramic",
-  "col_break_polish_sub_2",
+  "col_break_polish_sub_3",
   "nano_layers_count",
   "sec_break_signatures",
   "in_charge_name",
@@ -174,6 +175,7 @@
    "default": "REC-.YY.-.MM.-.#####",
    "fieldname": "naming_series",
    "fieldtype": "Select",
+   "hidden": 1,
    "label": "Naming Series",
    "no_copy": 1,
    "options": "REC-.YY.-.MM.-.#####",
@@ -239,6 +241,10 @@
   },
   {
    "fieldname": "col_break_row2_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "col_break_row1_3",
    "fieldtype": "Column Break"
   },
   {
@@ -925,6 +931,10 @@
   },
   {
    "fieldname": "col_break_polish_sub_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "col_break_polish_sub_3",
    "fieldtype": "Column Break"
   },
   {
