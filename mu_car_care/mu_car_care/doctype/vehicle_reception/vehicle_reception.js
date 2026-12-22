@@ -27,7 +27,7 @@ frappe.ui.form.on("Vehicle Reception", {
 	refresh: function (frm) {
 		// Create and workflow buttons only available once the document is submitted (تسجيل / docstatus === 1)
 		if (frm.doc.docstatus === 1) {
-			if (!frm.doc.sales_invoice) {
+			if (!frm.doc.sales_invoice && !frm.doc.sales_order && !frm.doc.quotation) {
 				frm.add_custom_button(
 					__("Create Sales Invoice"),
 					function () {
@@ -38,9 +38,7 @@ frappe.ui.form.on("Vehicle Reception", {
 					},
 					__("Create")
 				);
-			}
 
-			if (!frm.doc.sales_order) {
 				frm.add_custom_button(
 					__("Create Sales Order"),
 					function () {
@@ -51,9 +49,7 @@ frappe.ui.form.on("Vehicle Reception", {
 					},
 					__("Create")
 				);
-			}
 
-			if (!frm.doc.quotation) {
 				frm.add_custom_button(
 					__("Create Quotation"),
 					function () {
