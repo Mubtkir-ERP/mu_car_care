@@ -21,10 +21,11 @@ frappe.query_reports["Vehicle Waiting Screen"] = {
 			fieldtype: "Date",
 		},
 		{
-			fieldname: "auto_refresh",
-			label: __("Auto Refresh (30s)"),
-			fieldtype: "Check",
-			default: 1,
+			fieldname: "refresh_interval",
+			label: __("Auto Refresh Interval"),
+			fieldtype: "Select",
+			options: "\nOff\n60 (1 Min)\n120 (2 Min)\n300 (5 Min)\n600 (10 Min)",
+			default: "120 (2 Min)",
 		},
 	],
 
@@ -38,11 +39,21 @@ frappe.query_reports["Vehicle Waiting Screen"] = {
 			"Cancelled": { bg: "#fee2e2", color: "#b91c1c", border: "#fca5a5" },
 		};
 
+		function get_interval_seconds() {
+			const val = report.get_filter_value("refresh_interval");
+			const sec = parseInt(val, 10);
+			return Number.isFinite(sec) && sec > 0 ? sec : 0;
+		}
+
 		function render_tv_overlay() {
 			const overlay = document.getElementById("mu-tv-overlay");
 			if (!overlay) return;
 			const rows = report.data || [];
 			const now_str = frappe.datetime.now_time().slice(0, 5);
+			const sec = get_interval_seconds();
+			const refresh_note = sec
+				? `تحديث تلقائي كل ${Math.round(sec / 60)} دقيقة`
+				: "التحديث التلقائي متوقف";
 
 			const rows_html = rows.length
 				? rows
@@ -72,7 +83,7 @@ frappe.query_reports["Vehicle Waiting Screen"] = {
 					<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:18px;border-bottom:2px solid #e2e8f0;">
 						<div>
 							<h1 style="margin:0;font-size:34px;font-weight:900;color:#1e3a8a;">شاشة متابعة حالة السيارات</h1>
-							<div style="font-size:16px;color:#64748b;margin-top:4px;">تحديث تلقائي كل 30 ثانية • آخر تحديث: <span dir="ltr">${now_str}</span></div>
+							<div style="font-size:16px;color:#64748b;margin-top:4px;">${refresh_note} • آخر تحديث: <span dir="ltr">${now_str}</span></div>
 						</div>
 						<button type="button" id="mu-tv-exit-btn" style="padding:10px 22px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:16px;font-weight:700;cursor:pointer;">
 							✕ إغلاق وضع الشاشة الكبيرة
@@ -124,19 +135,34 @@ frappe.query_reports["Vehicle Waiting Screen"] = {
 			}
 		});
 
-		if (report._mu_refresh_timer) {
-			clearInterval(report._mu_refresh_timer);
-		}
-		report._mu_refresh_timer = setInterval(function () {
-			const auto_refresh = report.get_filter_value("auto_refresh");
-			if (auto_refresh && frappe.get_route()[1] === "Vehicle Waiting Screen") {
-				report.refresh().then(() => {
-					if (document.getElementById("mu-tv-overlay")) {
-						render_tv_overlay();
-					}
-				});
+		function setup_refresh_timer() {
+			if (report._mu_refresh_timer) {
+				clearInterval(report._mu_refresh_timer);
+				report._mu_refresh_timer = null;
 			}
-		}, 30000);
+			const sec = get_interval_seconds();
+			if (!sec) return;
+			report._mu_refresh_timer = setInterval(function () {
+				if (frappe.get_route()[1] === "Vehicle Waiting Screen") {
+					report.refresh().then(() => {
+						if (document.getElementById("mu-tv-overlay")) {
+							render_tv_overlay();
+						}
+					});
+				}
+			}, sec * 1000);
+		}
+
+		setup_refresh_timer();
+		const interval_filter = report.get_filter("refresh_interval");
+		if (interval_filter && interval_filter.$input) {
+			interval_filter.$input.on("change", function () {
+				setup_refresh_timer();
+				if (document.getElementById("mu-tv-overlay")) {
+					render_tv_overlay();
+				}
+			});
+		}
 	},
 
 	formatter: function (value, row, column, data, default_formatter) {
