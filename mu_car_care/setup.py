@@ -159,6 +159,12 @@ def after_migrate():
 	except Exception:
 		pass
 
+	# 3. Sync Arabic Translation overrides (takes priority over core frappe/erpnext ar.csv)
+	try:
+		sync_arabic_translations()
+	except Exception:
+		pass
+
 	# 3. Clear Caches
 	try:
 		frappe.cache.delete_key("bootinfo")
@@ -235,4 +241,32 @@ def sync_print_formats():
             frappe.delete_doc("Print Format", old_name, ignore_permissions=True, force=True)
         frappe.clear_cache(doctype="Vehicle Reception")
         frappe.clear_cache(doctype="Print Format")
+    frappe.db.commit()
+
+
+def sync_arabic_translations():
+    """تثبيت الترجمات العربية الخاصة بالتطبيق في جدول Translation لتتجاوز ترجمات النظام الافتراضية."""
+    overrides = {
+        "In Progress": "جاري العمل",
+        "Cancelled": "ملغية",
+        "Received": "مستلمة",
+        "Vehicle": "السيارة",
+    }
+    for source_text, translated_text in overrides.items():
+        existing = frappe.db.get_value(
+            "Translation",
+            {"language": "ar", "source_text": source_text},
+            "name",
+        )
+        if existing:
+            frappe.db.set_value("Translation", existing, "translated_text", translated_text)
+        else:
+            doc = frappe.get_doc({
+                "doctype": "Translation",
+                "language": "ar",
+                "source_text": source_text,
+                "translated_text": translated_text,
+            })
+            doc.insert(ignore_permissions=True)
+    frappe.clear_cache()
     frappe.db.commit()
