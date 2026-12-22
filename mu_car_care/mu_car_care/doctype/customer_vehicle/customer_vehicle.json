@@ -60,6 +60,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Customer",
+   "mandatory_depends_on": "eval:!doc.is_new_customer",
    "options": "Customer",
    "search_index": 1
   },
@@ -70,6 +71,7 @@
    "label": "Add New Customer"
   },
   {
+   "depends_on": "eval:doc.is_new_customer",
    "fieldname": "sec_customer_details",
    "fieldtype": "Section Break"
   },
@@ -80,7 +82,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Customer Name",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.is_new_customer"
   },
   {
    "fieldname": "col_break_c1",
