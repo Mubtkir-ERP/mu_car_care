@@ -151,6 +151,16 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "تقرير متابعة الصيانة الدورية المستحقة",
+   "link_count": 0,
+   "link_to": "Due Maintenance Visits",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
  "modified": "2026-11-29 17:00:00.000000",
