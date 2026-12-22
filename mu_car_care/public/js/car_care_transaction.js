@@ -541,6 +541,9 @@ mu_car_care.apply_transaction_ui_overrides = function (frm) {
 		frm.set_df_property("net_total", "hidden", 1);
 		frm.toggle_display("net_total", false);
 	}
+	if (frm.fields_dict.currency_and_price_list) {
+		frm.set_df_property("currency_and_price_list", "hidden", 1);
+	}
 	if (frm.doctype === "Sales Invoice" && frm.fields_dict.due_date) {
 		frm.set_df_property("due_date", "hidden", 0);
 		if (typeof frm.unhide_field === "function") {

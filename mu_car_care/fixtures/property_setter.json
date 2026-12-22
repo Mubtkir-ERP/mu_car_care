@@ -226,5 +226,35 @@
   "property_type": "Check",
   "value": "1",
   "name": "Sales Order-taxes_section-collapsible"
+ },
+ {
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "doc_type": "Sales Invoice",
+  "field_name": "currency_and_price_list",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1",
+  "name": "Sales Invoice-currency_and_price_list-hidden"
+ },
+ {
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "doc_type": "Sales Order",
+  "field_name": "currency_and_price_list",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1",
+  "name": "Sales Order-currency_and_price_list-hidden"
+ },
+ {
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "doc_type": "Quotation",
+  "field_name": "currency_and_price_list",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1",
+  "name": "Quotation-currency_and_price_list-hidden"
  }
 ]
